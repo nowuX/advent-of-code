@@ -98,7 +98,9 @@ Según [adventofcode.com/2026/about](https://adventofcode.com/2026/about):
 │   ├── scaffold.py       # Generador de días desde la plantilla
 │   └── test_scripts.py   # Tests unitarios Python (stdlib unittest)
 ├── src/
-│   ├── lib.rs            # CLI común, lectura de inputs y medición de tiempo
+│   ├── lib.rs            # Re-exportaciones y punto para tus módulos/algoritmos
+│   ├── cli.rs            # CLI común, runner y medición de tiempos
+│   ├── input.rs          # Rutas y lectura de inputs/ejemplos
 │   └── bin/              # Binarios por día: y<año>_d<día>.rs
 └── templates/
     └── day.rs.tmpl       # Plantilla base para nuevos días
