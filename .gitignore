@@ -1,0 +1,20 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Advent of Code puzzle inputs (no subir por TOS de AoC)
+inputs/*
+!inputs/.gitkeep
+
+# Secretos y variables locales (nunca subir tu cookie de sesión)
+.env
+.env.*
+!.env.example
+.aoc_session
+session.txt
+
+# Python & OS
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
