@@ -6,6 +6,9 @@ publish = false
 
 [dependencies]
 
+[dev-dependencies]
+zench = "0.2.1"
+
 [profile.release]
 lto = "thin"
 codegen-units = 1

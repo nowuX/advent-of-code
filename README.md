@@ -66,6 +66,7 @@ Plantilla de repositorio para resolver [Advent of Code](https://adventofcode.com
 | Comando | Descripción | Ejemplo |
 | --- | --- | --- |
 | `just release <día> [año]` | Ejecuta el binario compilado en `--release` | `just release 1` |
+| `just bench [día] [año]` | Ejecuta benchmarks con `zench` en `--release` | `just bench 1` / `just bench` |
 | `just new <día> [año]` | Crea `src/bin/y<año>_d<día>.rs` e `inputs/<año>/day<día>_example.txt` | `just new 1` / `just new 1 2025` |
 | `just fetch <día> [año]` | Descarga y cachea `inputs/<año>/day<día>.txt` | `just fetch 1` / `just fetch 1 --force` |
 | `just check` | Ejecuta `fmt --check`, `clippy`, `cargo test` y Python | `just check` |
@@ -107,7 +108,7 @@ Según [adventofcode.com/2026/about](https://adventofcode.com/2026/about):
 .
 ├── .env.example          # Plantilla de variables de entorno (sin secretos)
 ├── .gitignore            # Excluye target/, inputs/*, .env y .aoc_session
-├── Cargo.toml            # Crate Rust (edition 2024, sin dependencias externas)
+├── Cargo.toml            # Crate Rust (edition 2024; `zench` en dev-dependencies)
 ├── README.md
 ├── justfile              # Comandos de automatización con just
 ├── inputs/

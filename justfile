@@ -82,6 +82,30 @@ release day *args:
     day_pad=$(printf '%02d' "$((10#${day}))")
     cargo run --release --bin "y${year}_d${day_pad}" -- "$@"
 
+# Ejecuta benchmarks con zench en release (`just bench` o `just bench <day> [year]`)
+[group('extras')]
+[positional-arguments]
+bench *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ $# -eq 0 ]]; then
+        cargo test --release bench_ -- --include-ignored --nocapture
+        exit 0
+    fi
+    if [[ "$1" =~ ^[0-9]+$ ]]; then
+        day="$1"
+        shift
+        year="{{default_year}}"
+        if [[ $# -ge 1 && "$1" =~ ^[0-9]{4}$ ]]; then
+            year="$1"
+            shift
+        fi
+        day_pad=$(printf '%02d' "$((10#${day}))")
+        cargo test --release --bin "y${year}_d${day_pad}" bench_ -- --include-ignored --nocapture "$@"
+    else
+        cargo test --release bench_ -- --include-ignored --nocapture "$@"
+    fi
+
 # Crea el archivo Rust y `inputs/<year>/day<dd>_example.txt`: `just new <day> [year] [--force]`
 [group('extras')]
 [positional-arguments]

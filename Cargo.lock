@@ -5,3 +5,12 @@ version = 4
 [[package]]
 name = "aoc"
 version = "0.1.0"
+dependencies = [
+ "zench",
+]
+
+[[package]]
+name = "zench"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1238ed8e3d0fc50e0acb4d5f66c0ae5422a3d33034c01529a06b22a6b05ab94d"

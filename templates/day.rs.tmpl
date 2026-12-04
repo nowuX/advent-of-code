@@ -38,4 +38,16 @@ mod tests {
         };
         assert_eq!(part2(&input), 0);
     }
+
+    #[test]
+    #[ignore = "benchmark (usa `just bench`)"]
+    fn bench_day() {
+        let Some(input) = aoc::read_input(YEAR, DAY) else {
+            return;
+        };
+        zench::bench!(
+            "part1" => zench::bx(part1(zench::bx(input.as_str()))),
+            "part2" => zench::bx(part2(zench::bx(input.as_str()))),
+        );
+    }
 }
