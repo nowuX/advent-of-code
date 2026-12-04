@@ -2,6 +2,18 @@
 
 Plantilla de repositorio para resolver [Advent of Code](https://adventofcode.com/2026) en Rust, usando `just` como runner de tareas y un script en Python (solo librería estándar) para descargar y cachear tus *inputs* personales.
 
+## Índice
+
+- [Requisitos previos](#requisitos-previos)
+- [Configuración inicial](#configuración-inicial)
+- [Flujo de trabajo con `just`](#flujo-de-trabajo-con-just)
+  - [Uso diario](#uso-diario)
+  - [Extras](#extras)
+  - [Opciones del binario de cada día](#opciones-del-binario-de-cada-día)
+  - [Archivo de ejemplo para tests (`mod tests`)](#archivo-de-ejemplo-para-tests-mod-tests)
+- [Cumplimiento con los términos de Advent of Code (TOS)](#cumplimiento-con-los-términos-de-advent-of-code-tos)
+- [Estructura del repositorio](#estructura-del-repositorio)
+
 ## Requisitos previos
 
 - `rustc` y `cargo` (edición 2024)
@@ -41,17 +53,24 @@ Plantilla de repositorio para resolver [Advent of Code](https://adventofcode.com
 
 ## Flujo de trabajo con `just`
 
+### Uso diario
+
 | Comando | Descripción | Ejemplo |
 | --- | --- | --- |
 | `just start <día> [año]` | Crea la plantilla Rust, el archivo de ejemplo y descarga el input | `just start 1` |
+| `just run <día> [año]` | Ejecuta el binario en modo debug | `just run 1` / `just run 1 --part 1` |
+| `just test [día] [año]` | Ejecuta todos los tests o los de un día | `just test` / `just test 1` |
+
+### Extras
+
+| Comando | Descripción | Ejemplo |
+| --- | --- | --- |
+| `just release <día> [año]` | Ejecuta el binario compilado en `--release` | `just release 1` |
 | `just new <día> [año]` | Crea `src/bin/y<año>_d<día>.rs` e `inputs/<año>/day<día>_example.txt` | `just new 1` / `just new 1 2025` |
 | `just fetch <día> [año]` | Descarga y cachea `inputs/<año>/day<día>.txt` | `just fetch 1` / `just fetch 1 --force` |
-| `just run <día> [año]` | Ejecuta el binario en modo debug | `just run 1` / `just run 1 --part 1` |
-| `just release <día> [año]` | Ejecuta el binario compilado en `--release` | `just release 1` |
-| `just test [día] [año]` | Ejecuta todos los tests o los de un día | `just test` / `just test 1` |
-| `just test-scripts` | Ejecuta los tests unitarios de Python | `just test-scripts` |
-| `just fmt` | Formatea el código Rust con `rustfmt` | `just fmt` |
 | `just check` | Ejecuta `fmt --check`, `clippy`, `cargo test` y Python | `just check` |
+| `just fmt` | Formatea el código Rust con `rustfmt` | `just fmt` |
+| `just test-scripts` | Ejecuta los tests unitarios de Python | `just test-scripts` |
 | `just doctor` | Verifica herramientas, sesión y `.gitignore` | `just doctor` |
 | `just clean` | Ejecuta `cargo clean` | `just clean` |
 

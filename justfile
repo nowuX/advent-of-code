@@ -4,51 +4,20 @@ set dotenv-load := true
 default_year := env("AOC_YEAR", "2026")
 
 # Muestra todas las recetas disponibles
+[private]
 default:
-    @just --list
+    @just --list --unsorted
 
-# Crea el archivo Rust y `inputs/<year>/day<dd>_example.txt`: `just new <day> [year] [--force]`
-[positional-arguments]
-new day *args:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    day="$1"
-    shift
-    if [[ ! "$day" =~ ^[0-9]+$ ]]; then
-        echo "Error: día inválido '$day' (usa un número 1-25)." >&2
-        exit 2
-    fi
-    year="{{default_year}}"
-    if [[ $# -ge 1 && "$1" =~ ^[0-9]{4}$ ]]; then
-        year="$1"
-        shift
-    fi
-    python3 scripts/scaffold.py --year "$year" --day "$((10#${day}))" "$@"
-
-# Descarga el input de un día (con caché local): `just fetch <day> [year] [--force]`
-[positional-arguments]
-fetch day *args:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    day="$1"
-    shift
-    if [[ ! "$day" =~ ^[0-9]+$ ]]; then
-        echo "Error: día inválido '$day' (usa un número 1-25)." >&2
-        exit 2
-    fi
-    year="{{default_year}}"
-    if [[ $# -ge 1 && "$1" =~ ^[0-9]{4}$ ]]; then
-        year="$1"
-        shift
-    fi
-    python3 scripts/fetch_input.py --year "$year" --day "$((10#${day}))" "$@"
+# --- Uso diario ---
 
 # Prepara un día completo (plantilla Rust, archivo de ejemplo e input real)
+[group('uso diario')]
 start day year=default_year:
     just new {{day}} {{year}}
     just fetch {{day}} {{year}}
 
 # Ejecuta un día en modo debug: `just run <day> [year] [--part 1|2] [--input PATH]`
+[group('uso diario')]
 [positional-arguments]
 run day *args:
     #!/usr/bin/env bash
@@ -67,26 +36,8 @@ run day *args:
     day_pad=$(printf '%02d' "$((10#${day}))")
     cargo run --bin "y${year}_d${day_pad}" -- "$@"
 
-# Ejecuta un día en modo release: `just release <day> [year] [--part 1|2] [--input PATH]`
-[positional-arguments]
-release day *args:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    day="$1"
-    shift
-    if [[ ! "$day" =~ ^[0-9]+$ ]]; then
-        echo "Error: día inválido '$day' (usa un número 1-25)." >&2
-        exit 2
-    fi
-    year="{{default_year}}"
-    if [[ $# -ge 1 && "$1" =~ ^[0-9]{4}$ ]]; then
-        year="$1"
-        shift
-    fi
-    day_pad=$(printf '%02d' "$((10#${day}))")
-    cargo run --release --bin "y${year}_d${day_pad}" -- "$@"
-
 # Ejecuta tests de Rust (`just test` para todos, o `just test <day> [year]`)
+[group('uso diario')]
 [positional-arguments]
 test *args:
     #!/usr/bin/env bash
@@ -109,22 +60,86 @@ test *args:
         cargo test "$@"
     fi
 
-# Ejecuta los tests unitarios de los scripts Python
-test-scripts:
-    python3 -m unittest discover -s scripts -p "test_*.py" -v
+# --- Extras ---
 
-# Formatea el código Rust
-fmt:
-    cargo fmt
+# Ejecuta un día en modo release: `just release <day> [year] [--part 1|2] [--input PATH]`
+[group('extras')]
+[positional-arguments]
+release day *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    day="$1"
+    shift
+    if [[ ! "$day" =~ ^[0-9]+$ ]]; then
+        echo "Error: día inválido '$day' (usa un número 1-25)." >&2
+        exit 2
+    fi
+    year="{{default_year}}"
+    if [[ $# -ge 1 && "$1" =~ ^[0-9]{4}$ ]]; then
+        year="$1"
+        shift
+    fi
+    day_pad=$(printf '%02d' "$((10#${day}))")
+    cargo run --release --bin "y${year}_d${day_pad}" -- "$@"
+
+# Crea el archivo Rust y `inputs/<year>/day<dd>_example.txt`: `just new <day> [year] [--force]`
+[group('extras')]
+[positional-arguments]
+new day *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    day="$1"
+    shift
+    if [[ ! "$day" =~ ^[0-9]+$ ]]; then
+        echo "Error: día inválido '$day' (usa un número 1-25)." >&2
+        exit 2
+    fi
+    year="{{default_year}}"
+    if [[ $# -ge 1 && "$1" =~ ^[0-9]{4}$ ]]; then
+        year="$1"
+        shift
+    fi
+    python3 scripts/scaffold.py --year "$year" --day "$((10#${day}))" "$@"
+
+# Descarga el input de un día (con caché local): `just fetch <day> [year] [--force]`
+[group('extras')]
+[positional-arguments]
+fetch day *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    day="$1"
+    shift
+    if [[ ! "$day" =~ ^[0-9]+$ ]]; then
+        echo "Error: día inválido '$day' (usa un número 1-25)." >&2
+        exit 2
+    fi
+    year="{{default_year}}"
+    if [[ $# -ge 1 && "$1" =~ ^[0-9]{4}$ ]]; then
+        year="$1"
+        shift
+    fi
+    python3 scripts/fetch_input.py --year "$year" --day "$((10#${day}))" "$@"
 
 # Verifica formato, clippy, tests de Rust y tests de Python
+[group('extras')]
 check:
     cargo fmt --check
     cargo clippy --all-targets -- -D warnings
     cargo test
     just test-scripts
 
+# Formatea el código Rust
+[group('extras')]
+fmt:
+    cargo fmt
+
+# Ejecuta los tests unitarios de los scripts Python
+[group('extras')]
+test-scripts:
+    python3 -m unittest discover -s scripts -p "test_*.py" -v
+
 # Comprueba herramientas instaladas, estado de la sesión y reglas de .gitignore
+[group('extras')]
 doctor:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -151,5 +166,6 @@ doctor:
     fi
 
 # Limpia artefactos de compilación de Cargo
+[group('extras')]
 clean:
     cargo clean
